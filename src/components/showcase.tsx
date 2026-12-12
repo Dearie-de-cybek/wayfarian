@@ -119,7 +119,7 @@ function Row({ row, flip }: { row: (typeof rows)[number]; flip: boolean }) {
               key={chip}
               aria-hidden
               style={{ y: i ? nearY : farY }}
-              className={`absolute flex items-center gap-3 rounded-2xl bg-card py-3 pr-5 pl-3 text-ink shadow-2xl ${i ? "right-0 bottom-28 sm:right-4" : "top-28 left-0 sm:left-4"}`}
+              className={`absolute hidden items-center gap-3 rounded-2xl bg-card py-3 pr-5 pl-3 text-ink shadow-2xl sm:flex ${i ? "right-0 bottom-28 sm:right-4" : "top-28 left-0 sm:left-4"}`}
             >
               <span className="grid size-10 place-items-center rounded-xl bg-marigold"><Icon size={20} weight="fill" /></span>
               <span className="leading-tight">
