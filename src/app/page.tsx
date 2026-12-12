@@ -1,11 +1,11 @@
 import {
-  Bell, CloudSlash, Plus, ShieldCheck, Siren,
+  Plus,
 } from "@phosphor-icons/react/dist/ssr";
 import { Hero } from "@/components/hero";
-import { links } from "@/components/links";
 import { LiveMap } from "@/components/live-map";
 import { Memories } from "@/components/memories";
 import { Nav } from "@/components/nav";
+import { Quests } from "@/components/quests";
 import { Closing } from "@/components/closing";
 import { Showcase } from "@/components/showcase";
 
@@ -41,46 +41,11 @@ function GroupRides() {
   );
 }
 
-function Features() {
-  const tile = "reveal rounded-[32px] p-7 md:p-9";
-  const h3 = "text-2xl font-black tracking-tight md:text-3xl";
-  return (
-    <section id="features" className="py-24 md:py-32">
-      <div className={wrap}>
-        <h2 className={`${h2} max-w-[16ch]`}>More than a line on a map.</h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-6">
-          <article className={`${tile} notch bg-marigold md:col-span-3`}>
-            <Bell size={32} aria-hidden />
-            <h3 className={`${h3} mt-5`}>Plan it, then make it</h3>
-            <p className="mt-3 leading-relaxed">Schedule a ride and start it with one tap when the day comes.</p>
-          </article>
-          <article className={`${tile} bg-card md:col-span-3`}>
-            <CloudSlash size={32} aria-hidden />
-            <h3 className={`${h3} mt-5`}>No bars, no problem</h3>
-            <p className="mt-3 leading-relaxed text-muted">Recording carries on offline, with battery friendly background tracking.</p>
-          </article>
-          <article className={`${tile} on-dark bg-ink text-card md:col-span-3`}>
-            <Siren size={32} weight="fill" className="text-marigold" aria-hidden />
-            <h3 className={`${h3} mt-5`}>Built for the live ride</h3>
-            <p className="mt-3 leading-relaxed text-card/70">Speed, the limit sign for your road, XP and a one-tap SOS on a single screen.</p>
-          </article>
-          <article className={`${tile} bg-sand md:col-span-3`}>
-            <ShieldCheck size={32} aria-hidden />
-            <h3 className={`${h3} mt-5`}>Your data belongs to you</h3>
-            <p className="mt-3 leading-relaxed text-muted">We do not sell your personal data. Delete single journeys, or your whole account.</p>
-            <a href={links.privacy} className="mt-4 inline-block font-bold underline underline-offset-4">Read the privacy policy</a>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Progress() {
   const badges = [["Night Owl", true], ["Road Captain", true], ["Century", false], ["Weekly quest", false], ["Streak", false]] as const;
   return (
-    <section className="pb-24 md:pb-32">
-      <div className={`${wrap} reveal grid gap-12 border-t-2 border-sand pt-16 lg:grid-cols-2`}>
+    <section className="py-24 md:py-32">
+      <div className={`${wrap} reveal grid gap-12 lg:grid-cols-2`}>
         <div>
           <h2 className="text-3xl font-black tracking-tight md:text-5xl">A reason to take the long way.</h2>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">Finished journeys earn XP and levels. Weekly quests, streaks and badges give the next one a purpose.</p>
@@ -128,7 +93,7 @@ export default function Page() {
         <Showcase />
         <GroupRides />
         <Memories />
-        <Features />
+        <Quests />
         <Progress />
         <Faq />
       </main>

@@ -64,3 +64,17 @@ li:nth-child(even) .kenburns { animation-delay: -4.5s; }
 @keyframes progress { from { transform: scaleX(0); } }
 
 .closing-photo { animation: kenburns 22s ease-in-out infinite alternate; }
+
+/* Footer: cut top corners with a moving road running along the edge */
+.cut-top { --cut: 44px; --road: 22px; clip-path: polygon(0 var(--cut), var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+@media (min-width: 768px) { .cut-top { --cut: 96px; --road: 30px; } }
+.road {
+  position: absolute; z-index: 10; height: var(--road); transform-origin: 0 0;
+  background: repeating-linear-gradient(90deg, var(--color-marigold) 0 24px, transparent 24px 42px) 0 50% / 42px 4px repeat-x, oklch(0.3 0.008 84);
+  border-block: 2px solid oklch(0.82 0.015 89);
+  animation: road 0.7s linear infinite;
+}
+@keyframes road { to { background-position: 42px 50%, 0 0; } }
+.road-top { top: 0; left: var(--cut); right: var(--cut); }
+.road-left { top: var(--cut); left: 0; width: calc(var(--cut) * 1.4143); transform: rotate(-45deg); }
+.road-right { top: 0; left: calc(100% - var(--cut)); width: calc(var(--cut) * 1.4143); transform: rotate(45deg); }

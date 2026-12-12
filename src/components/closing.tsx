@@ -10,16 +10,19 @@ const link = "text-card/85 hover:text-marigold";
 /* Download call to action and footer share one photograph. */
 export function Closing() {
   return (
-    <footer className="on-dark relative isolate overflow-hidden bg-ink text-card">
+    <footer className="cut-top on-dark relative isolate overflow-hidden bg-ink text-card">
+      {/* A moving road follows the cut top edge */}
+      <div aria-hidden>
+        <span className="road road-left" />
+        <span className="road road-top" />
+        <span className="road road-right" />
+      </div>
       <div aria-hidden className="closing-photo absolute inset-0 -z-20">
         <Photo id="1714014167813-131977c9e7bf" alt="" sizes="100vw" className="h-full w-full object-cover" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-ink/70 via-ink/70 to-ink" />
 
       <div id="get" className="relative">
-        <svg aria-hidden className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M-5 100L105 20" fill="none" className="lane stroke-marigold" strokeWidth="5" vectorEffect="non-scaling-stroke" />
-        </svg>
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-28 sm:px-8 md:py-40 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="max-w-[11ch] text-5xl leading-[0.95] font-black tracking-tighter md:text-7xl">

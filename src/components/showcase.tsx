@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Bell, CalendarCheck, Check, GasPump, MapPin, Path, Speedometer, Trophy, UsersThree,
+  Bell, BellRinging, CalendarCheck, Camera, ChartBar, Funnel, GasPump, GlobeHemisphereWest, Hash, Lightning, MapPin, Medal, NavigationArrow, Path, Ruler, Speedometer, Trophy, UsersThree,
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
@@ -12,7 +12,7 @@ const rows = [
   {
     title: "Start in two taps",
     body: "Ride solo, gather a group, or punch in a friend's code. Planning ahead works too.",
-    points: ["Solo and group rides from one button", "Join a crew with a short code", "Reminders 3, 2 and 1 day before"],
+    points: [[NavigationArrow, "Solo and group rides from one button"], [Hash, "Join a crew with a short code"], [BellRinging, "Reminders 3, 2 and 1 day before"]] as const,
     Screen: NewRideScreen,
     label: "New ride sheet with solo, group, join by code and plan for later options",
     photo: ["1558979159-3d3c5cc7c10b", "Two riders heading out together"],
@@ -27,7 +27,7 @@ const rows = [
   {
     title: "Find the next stop",
     body: "Fuel, food, places to stay and sights sit right on the map. Pick one and ride there.",
-    points: ["Filter by what you need", "See the distance before you go", "Your ride photos show up as pins"],
+    points: [[Funnel, "Filter by what you need"], [Ruler, "See the distance before you go"], [Camera, "Your ride photos show up as pins"]] as const,
     Screen: MapScreen,
     label: "Map with category filters and a nearby fuel station 1.21 kilometres away",
     photo: ["1575312363468-c8455fb38a76", "A rider standing beside a motorcycle looking at the mountains"],
@@ -42,7 +42,7 @@ const rows = [
   {
     title: "Every ride, written down",
     body: "Route, distance, time, average and top speed are saved to your journey log the moment you finish.",
-    points: ["Solo and group rides kept apart", "Weekly, monthly and all-time records", "XP for every finished journey"],
+    points: [[UsersThree, "Solo and group rides kept apart"], [ChartBar, "Weekly, monthly and all-time records"], [Lightning, "XP for every finished journey"]] as const,
     Screen: LogScreen,
     label: "Journey log listing recent rides with distance and duration",
     photo: ["1590523815031-8a4c011eae39", "A motorcyclist taking a curve"],
@@ -57,7 +57,7 @@ const rows = [
   {
     title: "See where you stand",
     body: "Global and friends leaderboards for distance, speed and trips, with your own row always in sight.",
-    points: ["Global and friends boards", "Distance, speed and trip counts", "Badges, streaks and weekly quests"],
+    points: [[GlobeHemisphereWest, "Global and friends boards"], [Speedometer, "Distance, speed and trip counts"], [Medal, "Badges, streaks and weekly quests"]] as const,
     Screen: RanksScreen,
     label: "Leaderboard with a top three podium and your rank pinned below",
     photo: ["1617046916956-a53097f577dd", "A rider on a mountain road"],
@@ -94,9 +94,9 @@ function Row({ row, flip }: { row: (typeof rows)[number]; flip: boolean }) {
           <h3 className="text-4xl leading-[1.02] font-black tracking-tight text-balance md:text-5xl">{title}</h3>
           <p className={`mt-5 max-w-[44ch] text-lg leading-relaxed ${soft}`}>{body}</p>
           <ul className="mt-8 space-y-3">
-            {points.map((point) => (
+            {points.map(([PointIcon, point]) => (
               <li key={point} className="flex items-center gap-3 font-bold">
-                <span className={`grid size-6 shrink-0 place-items-center rounded-full text-ink ${accent}`}><Check size={14} weight="bold" aria-hidden /></span>
+                <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-ink ${accent}`}><PointIcon size={20} weight="fill" aria-hidden /></span>
                 {point}
               </li>
             ))}
