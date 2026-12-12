@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-overpass);
+  --font-mono: var(--font-overpass-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-marigold: oklch(0.782 0.158 72);
+  --color-marigold-deep: oklch(0.56 0.12 68);
+  --color-ink: oklch(0.217 0.007 84);
+  --color-paper: oklch(0.958 0.011 89);
+  --color-card: oklch(0.99 0.006 95);
+  --color-sand: oklch(0.919 0.017 89);
+  --color-muted: oklch(0.475 0.022 87);
+  --color-sos: oklch(0.56 0.18 28);
+  --ease-road: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-marigold); }
+section[id] { scroll-margin-top: 6rem; }
+
+/* Cut top-right corner, taken from the app's stat cards */
+.notch { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+
+/* Lane markings */
+.lane { stroke-dasharray: 18 14; animation: lane 1.6s linear infinite; }
+@keyframes lane { to { stroke-dashoffset: -64; } }
+
+.route-draw { stroke-dasharray: 1; animation: draw 7s var(--ease-road) infinite; }
+@keyframes draw { from { stroke-dashoffset: 1; } 70%, to { stroke-dashoffset: 0; } }
+
+.rise { animation: rise 0.9s var(--ease-road) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.ping-soft { animation: ping-soft 2.4s var(--ease-road) infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes ping-soft { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Ride photo reels */
+.reel { animation: reel 55s linear infinite; }
+.reel-reverse { animation-direction: reverse; animation-duration: 65s; }
+.reel:hover { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(-50%); } }
+.kenburns { animation: kenburns 9s ease-in-out infinite alternate; }
+li:nth-child(even) .kenburns { animation-delay: -4.5s; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.18) translate(-2%, -2%); } }
+
+/* Hero slideshow: crossfade with a slow push in */
+.slide { opacity: 0; transform: scale(1.14); transition: opacity 1.4s ease, transform 0s linear 1.4s; }
+.slide-on { opacity: 1; transform: scale(1.03); transition: opacity 1.4s ease, transform 8s linear; }
+.progress { animation: progress 6s linear both; }
+@keyframes progress { from { transform: scaleX(0); } }
+
+.closing-photo { animation: kenburns 22s ease-in-out infinite alternate; }
